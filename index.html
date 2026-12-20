@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover: 아이폰 노치/홈바 영역까지 화면을 채움 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <!-- 홈 화면에 추가했을 때 주소창 없이 앱처럼 열리게 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="구도카메라">
+  <meta name="theme-color" content="#000000">
+  <title>구도 가이드 카메라</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 카메라 프리뷰. playsinline이 없으면 아이폰에서 전체화면 플레이어로 튀어나감 -->
+  <video id="preview" autoplay playsinline muted></video>
+
+  <!-- 셔터 누를 때 번쩍 효과 -->
+  <div id="flash"></div>
+
+  <!-- 하단: 안내 문구 + 셔터 -->
+  <div id="bottom-bar">
+    <p id="hint"></p>
+    <button id="shutter" aria-label="사진 찍기"></button>
+  </div>
+
+  <!-- 찍은 사진 확인 화면 -->
+  <div id="review" hidden>
+    <img id="review-img" alt="찍은 사진">
+    <div id="review-actions">
+      <button id="retake" class="pill">다시 찍기</button>
+      <button id="save" class="pill primary">저장</button>
+    </div>
+  </div>
+
+  <!-- 첫 화면: 카메라·센서 권한은 사용자가 버튼을 눌러야 요청할 수 있음 -->
+  <div id="start-screen">
+    <h1>구도 가이드 카메라</h1>
+    <p>풍경과 음식 사진의 구도를 잡아드려요.</p>
+    <button id="start" class="pill primary">시작하기</button>
+    <p id="start-error" class="error"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
