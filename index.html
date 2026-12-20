@@ -26,6 +26,21 @@
       <div id="level-line"></div>
       <span id="level-deg"></span>
     </div>
+    <!-- 음식 모드: 탑뷰일 때 물방울 수평계 -->
+    <div id="bubble" hidden>
+      <div id="bubble-target"></div>
+      <div id="bubble-dot"></div>
+    </div>
+  </div>
+
+  <!-- 음식 모드: 지금 각도와 가까운 구역 -->
+  <div id="food-panel" hidden>
+    <div class="zones">
+      <span class="zone" data-zone="top">탑뷰</span>
+      <span class="zone" data-zone="diag">45°</span>
+      <span class="zone" data-zone="front">정면</span>
+    </div>
+    <div id="food-deg"></div>
   </div>
 
   <!-- 셔터 누를 때 번쩍 효과 -->
@@ -33,8 +48,14 @@
 
   <!-- 상단: 가이드 전환 -->
   <div id="top-bar">
-    <button id="level-toggle" class="chip">수평계</button>
-    <button id="grid-toggle" class="chip">삼분할</button>
+    <div id="mode-switch">
+      <button data-mode="landscape">풍경</button>
+      <button data-mode="food">음식</button>
+    </div>
+    <div class="chips">
+      <button id="level-toggle" class="chip">수평계</button>
+      <button id="grid-toggle" class="chip">삼분할</button>
+    </div>
   </div>
 
   <!-- 하단: 안내 문구 + 셔터 -->

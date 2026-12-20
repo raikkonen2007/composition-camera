@@ -110,9 +110,125 @@ html, body {
   right: 0;
   padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
   gap: 8px;
   background: linear-gradient(rgba(0, 0, 0, 0.45), transparent);
+}
+.chips {
+  display: flex;
+  gap: 8px;
+}
+
+/* 풍경 | 음식 */
+#mode-switch {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+}
+#mode-switch button {
+  font: inherit;
+  font-size: 14px;
+  padding: 5px 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+#mode-switch button.on {
+  background: #ffd60a;
+  color: #000;
+  font-weight: 600;
+}
+
+/* ---------- 음식 각도 패널 ---------- */
+#food-panel {
+  --food-color: #ff9f0a;
+  position: fixed;
+  top: calc(64px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+#food-panel[hidden] {
+  display: none;
+}
+#food-panel.ok {
+  --food-color: #30d158;
+}
+#food-panel .zones {
+  display: flex;
+  gap: 2px;
+}
+#food-panel .zone {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.5);
+}
+#food-panel .zone.on {
+  background: var(--food-color);
+  color: #000;
+  font-weight: 600;
+}
+#food-deg {
+  min-width: 3ch;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--food-color);
+}
+
+/* ---------- 탑뷰 버블 ---------- */
+#bubble {
+  --bubble-color: #ff9f0a;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 156px; /* 버블이 움직이는 범위(반지름 60px) + 버블 크기 */
+  height: 156px;
+  margin: -78px 0 0 -78px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
+}
+#bubble[hidden] {
+  display: none;
+}
+#bubble.ok {
+  --bubble-color: #30d158;
+}
+/* 가운데 원: 이 안에 버블이 들어오면 3° 이내 */
+#bubble-target {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 66px; /* 3° = 중심에서 18px → 18×2 + 버블 30px */
+  height: 66px;
+  margin: -33px 0 0 -33px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+}
+#bubble-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  background: var(--bubble-color);
+  opacity: 0.9;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  transition: background 0.15s;
 }
 .chip {
   font: inherit;
