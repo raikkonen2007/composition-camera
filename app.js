@@ -58,10 +58,14 @@ function cameraErrorMessage(err) {
 startBtn.addEventListener('click', async () => {
   startError.textContent = '';
   startBtn.disabled = true;
+  // 기울기 센서 권한은 탭한 직후에 요청해야 해서 카메라보다 먼저 부름
+  const motionPermission = Sensors.requestPermission();
   try {
     await startCamera();
+    await motionPermission;
+    Sensors.start();
+    Guides.start();
     startScreen.hidden = true;
-    hint.textContent = '구도를 잡고 셔터를 눌러보세요';
   } catch (err) {
     startError.textContent = cameraErrorMessage(err);
   } finally {

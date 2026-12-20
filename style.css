@@ -26,6 +26,111 @@ html, body {
   background: #000;
 }
 
+/* ---------- 가이드 오버레이 ---------- */
+#overlay,
+#grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.grid-line {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+}
+.grid-line.v {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+.grid-line.h {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+/* 수평계: 양 끝의 짧은 선은 고정(화면 기준), 가운데 선은 실제 수평선을 따라 기울어짐 */
+#level {
+  --level-color: #ff9f0a; /* 기울었을 때: 주황 */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(70vw, 70vh);
+  height: 0;
+  transform: translate(-50%, 0);
+}
+#level[hidden] {
+  display: none;
+}
+#level.ok {
+  --level-color: #30d158; /* 수평일 때: 초록 */
+}
+.level-ref {
+  position: absolute;
+  top: -1px;
+  width: 12%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+.level-ref.left {
+  left: 0;
+}
+.level-ref.right {
+  right: 0;
+}
+#level-line {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: -1.5px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--level-color);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+  transition: background 0.15s;
+}
+#level-deg {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--level-color);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- 상단 바 ---------- */
+#top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  background: linear-gradient(rgba(0, 0, 0, 0.45), transparent);
+}
+.chip {
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 0, 0, 0.45);
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+.chip.on {
+  color: #ffd60a;
+}
+.chip:active {
+  opacity: 0.7;
+}
+
 #flash {
   position: fixed;
   inset: 0;

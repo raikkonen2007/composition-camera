@@ -17,8 +17,25 @@
   <!-- 카메라 프리뷰. playsinline이 없으면 아이폰에서 전체화면 플레이어로 튀어나감 -->
   <video id="preview" autoplay playsinline muted></video>
 
+  <!-- 가이드 오버레이: 그리드, 수평계 (터치는 통과) -->
+  <div id="overlay">
+    <div id="grid"></div>
+    <div id="level" hidden>
+      <div class="level-ref left"></div>
+      <div class="level-ref right"></div>
+      <div id="level-line"></div>
+      <span id="level-deg"></span>
+    </div>
+  </div>
+
   <!-- 셔터 누를 때 번쩍 효과 -->
   <div id="flash"></div>
+
+  <!-- 상단: 가이드 전환 -->
+  <div id="top-bar">
+    <button id="level-toggle" class="chip">수평계</button>
+    <button id="grid-toggle" class="chip">삼분할</button>
+  </div>
 
   <!-- 하단: 안내 문구 + 셔터 -->
   <div id="bottom-bar">
@@ -43,6 +60,8 @@
     <p id="start-error" class="error"></p>
   </div>
 
+  <script src="sensors.js"></script>
+  <script src="guides.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
